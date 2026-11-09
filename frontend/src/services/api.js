@@ -274,4 +274,12 @@ export const articlesAPI = {
 
 };
 
+export const authAPI = {
+  getAccount: () => api.get('/auth/me'),
+  updateEmail: (email, currentPassword) => api.put('/auth/me/email', { email, currentPassword }),
+  updatePassword: (currentPassword, newPassword) =>
+    api.put('/auth/me/password', { currentPassword, newPassword }),
+  deleteAccount: (currentPassword) => api.delete('/auth/me', { data: { currentPassword } }),
+};
+
 export default api;

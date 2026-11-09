@@ -5,6 +5,7 @@ A simple, visual way to save and organize articles you want to read. Built with 
 ## Features
 
 - **User Authentication**: Secure JWT-based login and registration with multi-user support
+- **Account Management**: View and update your email, change your password, or permanently delete your account and saved data
 - **Save Articles**: Add articles by URL with automatic metadata extraction (title, excerpt, thumbnail)
 - **Category Management**: Create, edit, and delete custom categories with color coding
 - **Article Organization**: Assign multiple categories to articles with inline editing
@@ -127,6 +128,10 @@ The frontend will be available at `http://localhost:3000` (configured via Vite's
 - `POST /api/auth/register` - Register a new user
 - `POST /api/auth/login` - Login and receive tokens
 - `POST /api/auth/refresh` - Refresh access token
+- `GET /api/auth/me` - Get the authenticated user's account details
+- `PUT /api/auth/me/email` - Change email (requires current password)
+- `PUT /api/auth/me/password` - Change password (requires current password)
+- `DELETE /api/auth/me` - Permanently delete the account, its articles, and its categories (requires current password)
 
 ### Articles (Protected)
 

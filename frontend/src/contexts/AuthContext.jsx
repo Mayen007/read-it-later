@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import api from "../services/api";
 import { AuthContext } from "./authContext";
 
@@ -98,6 +98,16 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem("user");
   };
 
+  const updateUser = useCallback((userData) => {
+    setUser(userData);
+    localStorage.setItem("user", JSON.stringify(userData));
+  }, []);
+
+  const updateRefreshToken = useCallback((newRefreshToken) => {
+    setRefreshToken(newRefreshToken);
+    localStorage.setItem("refreshToken", newRefreshToken);
+  }, []);
+
   const refreshAccessToken = async () => {
     try {
       const response = await api.post("/auth/refresh", { refreshToken });
@@ -122,6 +132,8 @@ export const AuthProvider = ({ children }) => {
     login,
     register,
     logout,
+    updateUser,
+    updateRefreshToken,
     refreshAccessToken,
     isAuthenticated: !!accessToken,
   };

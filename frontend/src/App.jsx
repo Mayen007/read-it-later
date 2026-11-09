@@ -8,6 +8,7 @@ import {
 } from "react";
 import { BookOpen, LogOut, User, Tag, X } from "lucide-react";
 import AddArticleForm from "./components/AddArticleForm";
+import AccountSettings from "./components/AccountSettings";
 import ArticlesList from "./components/ArticlesList";
 import CategoryManager from "./components/CategoryManager";
 import LoadingSkeleton from "./components/LoadingSkeleton";
@@ -22,7 +23,13 @@ const Login = lazy(() => import("./components/Login"));
 const Register = lazy(() => import("./components/Register"));
 
 function AppContent() {
-  const { isAuthenticated, loading: authLoading, logout, user } = useAuth();
+  const {
+    isAuthenticated,
+    loading: authLoading,
+    logout,
+    updateUser,
+    user,
+  } = useAuth();
   const [showRegister, setShowRegister] = useState(false);
   const [showLanding, setShowLanding] = useState(
     !localStorage.getItem("hasVisited"),
@@ -36,6 +43,7 @@ function AppContent() {
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const [pollingIntervals, setPollingIntervals] = useState({}); // To store interval IDs for polling
   const [showCategoryManager, setShowCategoryManager] = useState(false);
+  const [showAccountSettings, setShowAccountSettings] = useState(false);
   const [pagination, setPagination] = useState({
     currentPage: 1,
     totalPages: 1,
@@ -392,35 +400,59 @@ function AppContent() {
             </h1>
 
             <div className="flex flex-1 justify-end items-center gap-2 sm:gap-3">
+              {!showAccountSettings && (
+                <button
+                  onClick={() =>
+                    setShowCategoryManager((showing) => !showing)
+                  }
+                  aria-label={
+                    showCategoryManager
+                      ? "Hide Categories"
+                      : "Manage Categories"
+                  }
+                  className={`flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 sm:py-2 text-sm rounded-lg cursor-pointer transition-[background-color,color] ${
+                    showCategoryManager
+                      ? "bg-blue-500 text-white"
+                      : "text-gray-600 hover:text-blue-600 hover:bg-blue-50"
+                  }`}
+                  title={
+                    showCategoryManager
+                      ? "Hide Categories"
+                      : "Manage Categories"
+                  }
+                >
+                  {showCategoryManager ? (
+                    <X size={18} aria-hidden="true" className="shrink-0" />
+                  ) : (
+                    <Tag size={18} aria-hidden="true" className="shrink-0" />
+                  )}
+                  <span className="hidden sm:inline">
+                    {showCategoryManager ? "Close" : "Categories"}
+                  </span>
+                </button>
+              )}
               <button
-                onClick={() => setShowCategoryManager(!showCategoryManager)}
+                type="button"
+                onClick={() => {
+                  setShowAccountSettings((showing) => !showing);
+                  setShowCategoryManager(false);
+                }}
+                aria-pressed={showAccountSettings}
                 aria-label={
-                  showCategoryManager ? "Hide Categories" : "Manage Categories"
+                  showAccountSettings ? "Return to reading list" : "Account"
                 }
                 className={`flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 sm:py-2 text-sm rounded-lg cursor-pointer transition-[background-color,color] ${
-                  showCategoryManager
+                  showAccountSettings
                     ? "bg-blue-500 text-white"
                     : "text-gray-600 hover:text-blue-600 hover:bg-blue-50"
                 }`}
-                title={
-                  showCategoryManager ? "Hide Categories" : "Manage Categories"
-                }
-              >
-                {showCategoryManager ? (
-                  <X size={18} aria-hidden="true" className="shrink-0" />
-                ) : (
-                  <Tag size={18} aria-hidden="true" className="shrink-0" />
-                )}
-                <span className="hidden sm:inline">
-                  {showCategoryManager ? "Close" : "Categories"}
-                </span>
-              </button>
-              <div
-                className="flex items-center gap-2 text-gray-600 cursor-pointer hover:text-gray-800 transition-colors"
                 title={user?.email}
               >
-                <User size={20} aria-hidden="true" className="sm:w-5 sm:h-5" />
-              </div>
+                <User size={18} aria-hidden="true" className="shrink-0" />
+                <span className="hidden sm:inline">
+                  {showAccountSettings ? "Reading list" : "Account"}
+                </span>
+              </button>
               <button
                 onClick={logout}
                 aria-label="Logout"
@@ -442,48 +474,60 @@ function AppContent() {
           tabIndex={-1}
           className="flex flex-col gap-6 sm:gap-8"
         >
-          {/* Category Manager - Collapsible */}
-          {showCategoryManager && (
-            <CategoryManager
-              categories={categories}
-              onCreateCategory={handleCreateCategory}
-              onUpdateCategory={handleUpdateCategory}
-              onDeleteCategory={handleDeleteCategory}
+          {showAccountSettings ? (
+            <AccountSettings
+              user={user}
+              onUserUpdated={updateUser}
+              onAccountDeleted={logout}
             />
+          ) : (
+            <>
+              {/* Category Manager - Collapsible */}
+              {showCategoryManager && (
+                <CategoryManager
+                  categories={categories}
+                  onCreateCategory={handleCreateCategory}
+                  onUpdateCategory={handleUpdateCategory}
+                  onDeleteCategory={handleDeleteCategory}
+                />
+              )}
+
+              <AddArticleForm onAddArticle={handleAddArticle} />
+
+              {error && (
+                <div
+                  role="alert"
+                  aria-live="polite"
+                  className="bg-red-50 border border-red-200 text-red-600 p-4 rounded-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4"
+                >
+                  <p className="text-sm sm:text-base">{error}</p>
+                  <button
+                    onClick={() =>
+                      loadArticles(undefined, {}, debouncedSearchTerm)
+                    }
+                    className="px-4 py-2 bg-red-500 text-white rounded text-sm cursor-pointer hover:bg-red-600 transition-colors whitespace-nowrap shrink-0"
+                  >
+                    Retry
+                  </button>
+                </div>
+              )}
+
+              <ArticlesList
+                articles={articles}
+                onToggleRead={handleToggleRead}
+                onDeleteArticle={handleDeleteArticle}
+                onUpdateArticle={handleUpdateArticle}
+                categories={categories}
+                isLoading={isLoading}
+                isSearching={isSearching}
+                pagination={pagination}
+                onPageChange={handlePageChange}
+                searchTerm={searchTerm}
+                debouncedSearchTerm={debouncedSearchTerm}
+                onSearchChange={setSearchTerm}
+              />
+            </>
           )}
-
-          <AddArticleForm onAddArticle={handleAddArticle} />
-
-          {error && (
-            <div
-              role="alert"
-              aria-live="polite"
-              className="bg-red-50 border border-red-200 text-red-600 p-4 rounded-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4"
-            >
-              <p className="text-sm sm:text-base">{error}</p>
-              <button
-                onClick={() => loadArticles(undefined, {}, debouncedSearchTerm)}
-                className="px-4 py-2 bg-red-500 text-white rounded text-sm cursor-pointer hover:bg-red-600 transition-colors whitespace-nowrap shrink-0"
-              >
-                Retry
-              </button>
-            </div>
-          )}
-
-          <ArticlesList
-            articles={articles}
-            onToggleRead={handleToggleRead}
-            onDeleteArticle={handleDeleteArticle}
-            onUpdateArticle={handleUpdateArticle}
-            categories={categories}
-            isLoading={isLoading}
-            isSearching={isSearching}
-            pagination={pagination}
-            onPageChange={handlePageChange}
-            searchTerm={searchTerm}
-            debouncedSearchTerm={debouncedSearchTerm}
-            onSearchChange={setSearchTerm}
-          />
         </main>
       </div>
     </>
