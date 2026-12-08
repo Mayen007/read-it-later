@@ -10,7 +10,7 @@ export default function Landing({ onGetStarted }) {
             <BookOpen size={56} className="text-blue-500" />
           </div>
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 mb-6">
-            Read It Later
+            Readstack
           </h1>
           <p className="text-xl sm:text-2xl text-gray-600 mb-4 max-w-3xl mx-auto leading-relaxed">
             A simple, visual way to organize articles you want to read.

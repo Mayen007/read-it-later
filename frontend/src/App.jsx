@@ -373,47 +373,38 @@ function AppContent() {
       >
         Skip to content
       </a>
-      <div className="min-h-screen py-4 sm:py-8 px-3 sm:px-4 lg:px-6 max-w-7xl mx-auto">
-        <header className="text-center mb-8 sm:mb-12">
-          <div className="flex items-center justify-between mb-4 gap-2">
-            {/* Mobile: compact layout */}
-            <div className="flex sm:hidden items-center gap-2">
-              <BookOpen
-                size={24}
-                aria-hidden="true"
-                className="text-blue-500 shrink-0"
-              />
-              <h1 className="text-2xl font-bold text-blue-500 truncate">
-                Read It Later
+      <div className="min-h-screen">
+        <header className="sticky top-0 z-30 border-b border-gray-200 bg-white/95 backdrop-blur">
+          <nav
+            aria-label="Main navigation"
+            className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-3 sm:px-6 lg:px-8"
+          >
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-600 text-white shadow-sm">
+                <BookOpen size={21} aria-hidden="true" />
+              </span>
+              <h1 className="truncate text-lg font-bold tracking-tight text-gray-900 sm:text-xl">
+                Readstack
               </h1>
             </div>
 
-            {/* Desktop: centered with side elements */}
-            <div className="hidden sm:flex flex-1"></div>
-            <h1 className="hidden sm:flex items-center justify-center gap-2 sm:gap-3 text-3xl sm:text-4xl lg:text-5xl font-bold text-blue-500">
-              <BookOpen
-                size={32}
-                aria-hidden="true"
-                className="sm:w-10 sm:h-10"
-              />
-              Read It Later
-            </h1>
-
-            <div className="flex flex-1 justify-end items-center gap-2 sm:gap-3">
+            <div className="flex shrink-0 items-center gap-1 sm:gap-2">
               {!showAccountSettings && (
                 <button
+                  type="button"
                   onClick={() =>
                     setShowCategoryManager((showing) => !showing)
                   }
+                  aria-expanded={showCategoryManager}
                   aria-label={
                     showCategoryManager
                       ? "Hide Categories"
                       : "Manage Categories"
                   }
-                  className={`flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 sm:py-2 text-sm rounded-lg cursor-pointer transition-[background-color,color] ${
+                  className={`inline-flex items-center justify-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors sm:px-3 ${
                     showCategoryManager
-                      ? "bg-blue-500 text-white"
-                      : "text-gray-600 hover:text-blue-600 hover:bg-blue-50"
+                      ? "bg-blue-600 text-white shadow-sm hover:bg-blue-700"
+                      : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
                   }`}
                   title={
                     showCategoryManager
@@ -426,7 +417,7 @@ function AppContent() {
                   ) : (
                     <Tag size={18} aria-hidden="true" className="shrink-0" />
                   )}
-                  <span className="hidden sm:inline">
+                  <span className="sr-only sm:not-sr-only">
                     {showCategoryManager ? "Close" : "Categories"}
                   </span>
                 </button>
@@ -441,94 +432,94 @@ function AppContent() {
                 aria-label={
                   showAccountSettings ? "Return to reading list" : "Account"
                 }
-                className={`flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 sm:py-2 text-sm rounded-lg cursor-pointer transition-[background-color,color] ${
+                className={`inline-flex items-center justify-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors sm:px-3 ${
                   showAccountSettings
-                    ? "bg-blue-500 text-white"
-                    : "text-gray-600 hover:text-blue-600 hover:bg-blue-50"
+                    ? "bg-blue-600 text-white shadow-sm hover:bg-blue-700"
+                    : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
                 }`}
                 title={user?.email}
               >
                 <User size={18} aria-hidden="true" className="shrink-0" />
-                <span className="hidden sm:inline">
+                <span className="sr-only sm:not-sr-only">
                   {showAccountSettings ? "Reading list" : "Account"}
                 </span>
               </button>
               <button
+                type="button"
                 onClick={logout}
                 aria-label="Logout"
-                className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 sm:py-2 text-sm text-gray-600 hover:text-red-600 cursor-pointer transition-colors rounded-lg hover:bg-gray-50"
+                className="inline-flex items-center justify-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium text-gray-500 transition-colors hover:bg-red-50 hover:text-red-600 sm:px-3"
                 title="Logout"
               >
                 <LogOut size={18} aria-hidden="true" className="shrink-0" />
-                <span className="hidden sm:inline">Logout</span>
+                <span className="sr-only sm:not-sr-only">Sign out</span>
               </button>
             </div>
-          </div>
-          <p className="text-left sm:text-center text-gray-600 text-sm sm:text-base">
-            Save and organize articles to read later
-          </p>
+          </nav>
         </header>
 
-        <main
-          id="main-content"
-          tabIndex={-1}
-          className="flex flex-col gap-6 sm:gap-8"
-        >
-          {showAccountSettings ? (
-            <AccountSettings
-              user={user}
-              onUserUpdated={updateUser}
-              onAccountDeleted={logout}
-            />
-          ) : (
-            <>
-              {/* Category Manager - Collapsible */}
-              {showCategoryManager && (
-                <CategoryManager
-                  categories={categories}
-                  onCreateCategory={handleCreateCategory}
-                  onUpdateCategory={handleUpdateCategory}
-                  onDeleteCategory={handleDeleteCategory}
-                />
-              )}
-
-              <AddArticleForm onAddArticle={handleAddArticle} />
-
-              {error && (
-                <div
-                  role="alert"
-                  aria-live="polite"
-                  className="bg-red-50 border border-red-200 text-red-600 p-4 rounded-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4"
-                >
-                  <p className="text-sm sm:text-base">{error}</p>
-                  <button
-                    onClick={() =>
-                      loadArticles(undefined, {}, debouncedSearchTerm)
-                    }
-                    className="px-4 py-2 bg-red-500 text-white rounded text-sm cursor-pointer hover:bg-red-600 transition-colors whitespace-nowrap shrink-0"
-                  >
-                    Retry
-                  </button>
-                </div>
-              )}
-
-              <ArticlesList
-                articles={articles}
-                onToggleRead={handleToggleRead}
-                onDeleteArticle={handleDeleteArticle}
-                onUpdateArticle={handleUpdateArticle}
-                categories={categories}
-                isLoading={isLoading}
-                isSearching={isSearching}
-                pagination={pagination}
-                onPageChange={handlePageChange}
-                searchTerm={searchTerm}
-                debouncedSearchTerm={debouncedSearchTerm}
-                onSearchChange={setSearchTerm}
+        <div className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-8 lg:px-8">
+          <main
+            id="main-content"
+            tabIndex={-1}
+            className="flex flex-col gap-6 sm:gap-8"
+          >
+            {showAccountSettings ? (
+              <AccountSettings
+                user={user}
+                onUserUpdated={updateUser}
+                onAccountDeleted={logout}
               />
-            </>
-          )}
-        </main>
+            ) : (
+              <>
+                {/* Category Manager - Collapsible */}
+                {showCategoryManager && (
+                  <CategoryManager
+                    categories={categories}
+                    onCreateCategory={handleCreateCategory}
+                    onUpdateCategory={handleUpdateCategory}
+                    onDeleteCategory={handleDeleteCategory}
+                  />
+                )}
+
+                <AddArticleForm onAddArticle={handleAddArticle} />
+
+                {error && (
+                  <div
+                    role="alert"
+                    aria-live="polite"
+                    className="bg-red-50 border border-red-200 text-red-600 p-4 rounded-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4"
+                  >
+                    <p className="text-sm sm:text-base">{error}</p>
+                    <button
+                      onClick={() =>
+                        loadArticles(undefined, {}, debouncedSearchTerm)
+                      }
+                      className="px-4 py-2 bg-red-500 text-white rounded text-sm cursor-pointer hover:bg-red-600 transition-colors whitespace-nowrap shrink-0"
+                    >
+                      Retry
+                    </button>
+                  </div>
+                )}
+
+                <ArticlesList
+                  articles={articles}
+                  onToggleRead={handleToggleRead}
+                  onDeleteArticle={handleDeleteArticle}
+                  onUpdateArticle={handleUpdateArticle}
+                  categories={categories}
+                  isLoading={isLoading}
+                  isSearching={isSearching}
+                  pagination={pagination}
+                  onPageChange={handlePageChange}
+                  searchTerm={searchTerm}
+                  debouncedSearchTerm={debouncedSearchTerm}
+                  onSearchChange={setSearchTerm}
+                />
+              </>
+            )}
+          </main>
+        </div>
       </div>
     </>
   );

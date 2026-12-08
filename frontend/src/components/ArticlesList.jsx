@@ -47,7 +47,7 @@ const ArticlesList = ({
       const downloadUrl = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = downloadUrl;
-      link.download = `read-it-later-export-${new Date()
+      link.download = `readstack-export-${new Date()
         .toISOString()
         .slice(0, 10)}.md`;
       document.body.appendChild(link);

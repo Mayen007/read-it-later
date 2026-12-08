@@ -1,5 +1,5 @@
 /**
- * Read-it-Later API Client - Simplified
+ * Readstack API Client - Simplified
  * Single clean interface for all article operations
  */
 import axios from 'axios';

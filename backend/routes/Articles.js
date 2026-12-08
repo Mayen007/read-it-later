@@ -262,7 +262,7 @@ const buildMarkdownExport = (articles) => {
   const exportedAt = new Date().toISOString();
 
   return [
-    '# Read It Later Export',
+    '# Readstack Export',
     '',
     `Exported: ${exportedAt}`,
     `Articles: ${articles.length}`,
@@ -288,7 +288,7 @@ router.get('/export/markdown', authenticateToken, async (req, res) => {
 
     const markdown = buildMarkdownExport(articles);
     const exportedDate = new Date().toISOString().slice(0, 10);
-    const filename = `read-it-later-export-${exportedDate}.md`;
+    const filename = `readstack-export-${exportedDate}.md`;
 
     res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
     res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);

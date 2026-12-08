@@ -1,6 +1,6 @@
-# Read It Later
+# Readstack
 
-A simple, visual way to save and organize articles you want to read. Built with MERN stack (MongoDB, Express, React, Node.js) and works in any modern browser. Browser extension works with Chrome, Brave, Edge, Opera, and Vivaldi.
+A simple, visual way to save and organize articles you want to read later. Built with MERN stack (MongoDB, Express, React, Node.js) and works in any modern browser. Browser extension works with Chrome, Brave, Edge, Opera, and Vivaldi.
 
 ## Features
 
