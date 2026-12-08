@@ -379,16 +379,16 @@ function AppContent() {
             aria-label="Main navigation"
             className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-3 sm:px-6 lg:px-8"
           >
-            <div className="flex min-w-0 items-center gap-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-600 text-white shadow-sm">
-                <BookOpen size={21} aria-hidden="true" />
+            <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-blue-600 text-white shadow-sm sm:h-10 sm:w-10">
+                <BookOpen size={19} aria-hidden="true" />
               </span>
-              <h1 className="truncate text-lg font-bold tracking-tight text-gray-900 sm:text-xl">
+              <h1 className="truncate text-base font-bold tracking-tight text-gray-900 sm:text-xl">
                 Readstack
               </h1>
             </div>
 
-            <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+            <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
               {!showAccountSettings && (
                 <button
                   type="button"
@@ -401,7 +401,7 @@ function AppContent() {
                       ? "Hide Categories"
                       : "Manage Categories"
                   }
-                  className={`inline-flex items-center justify-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors sm:px-3 ${
+                  className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors sm:px-3 ${
                     showCategoryManager
                       ? "bg-blue-600 text-white shadow-sm hover:bg-blue-700"
                       : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
@@ -432,7 +432,7 @@ function AppContent() {
                 aria-label={
                   showAccountSettings ? "Return to reading list" : "Account"
                 }
-                className={`inline-flex items-center justify-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors sm:px-3 ${
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors sm:px-3 ${
                   showAccountSettings
                     ? "bg-blue-600 text-white shadow-sm hover:bg-blue-700"
                     : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
@@ -448,7 +448,7 @@ function AppContent() {
                 type="button"
                 onClick={logout}
                 aria-label="Logout"
-                className="inline-flex items-center justify-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium text-gray-500 transition-colors hover:bg-red-50 hover:text-red-600 sm:px-3"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium text-gray-500 transition-colors hover:bg-red-50 hover:text-red-600 sm:px-3"
                 title="Logout"
               >
                 <LogOut size={18} aria-hidden="true" className="shrink-0" />

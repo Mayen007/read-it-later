@@ -53,17 +53,17 @@ const Pagination = ({ currentPage, totalPages, totalCount, onPageChange }) => {
   return (
     <div className="flex flex-col items-center gap-4 py-6">
       {/* Pagination info */}
-      <div className="text-sm text-gray-600">
+      <div className="text-center text-xs text-gray-600 sm:text-sm">
         Page {currentPage} of {totalPages} ({totalCount} total articles)
       </div>
 
       {/* Pagination controls */}
-      <div className="flex items-center gap-2">
+      <div className="hidden items-center gap-2 sm:flex">
         {/* First page */}
         <button
           onClick={() => onPageChange(1)}
           disabled={currentPage === 1}
-          className="p-2 rounded-lg border border-gray-300 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-gray-300 transition-colors hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
           aria-label="First page"
         >
           <ChevronsLeft size={18} />
@@ -73,7 +73,7 @@ const Pagination = ({ currentPage, totalPages, totalCount, onPageChange }) => {
         <button
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage === 1}
-          className="p-2 rounded-lg border border-gray-300 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-gray-300 transition-colors hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
           aria-label="Previous page"
         >
           <ChevronLeft size={18} />
@@ -86,7 +86,8 @@ const Pagination = ({ currentPage, totalPages, totalCount, onPageChange }) => {
               <button
                 key={index}
                 onClick={() => onPageChange(page)}
-                className={`min-w-10 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                aria-current={currentPage === page ? "page" : undefined}
+                className={`min-h-11 min-w-11 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                   currentPage === page
                     ? "bg-blue-500 text-white"
                     : "border border-gray-300 hover:bg-gray-100 text-gray-700"
@@ -106,7 +107,7 @@ const Pagination = ({ currentPage, totalPages, totalCount, onPageChange }) => {
         <button
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
-          className="p-2 rounded-lg border border-gray-300 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-gray-300 transition-colors hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
           aria-label="Next page"
         >
           <ChevronRight size={18} />
@@ -116,10 +117,31 @@ const Pagination = ({ currentPage, totalPages, totalCount, onPageChange }) => {
         <button
           onClick={() => onPageChange(totalPages)}
           disabled={currentPage === totalPages}
-          className="p-2 rounded-lg border border-gray-300 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-gray-300 transition-colors hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
           aria-label="Last page"
         >
           <ChevronsRight size={18} />
+        </button>
+      </div>
+
+      <div className="flex w-full max-w-sm items-center justify-between gap-3 sm:hidden">
+        <button
+          onClick={() => onPageChange(currentPage - 1)}
+          disabled={currentPage === 1}
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-gray-300 px-3 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
+          aria-label="Previous page"
+        >
+          <ChevronLeft size={18} aria-hidden="true" />
+          Previous
+        </button>
+        <button
+          onClick={() => onPageChange(currentPage + 1)}
+          disabled={currentPage === totalPages}
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-gray-300 px-3 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
+          aria-label="Next page"
+        >
+          Next
+          <ChevronRight size={18} aria-hidden="true" />
         </button>
       </div>
     </div>

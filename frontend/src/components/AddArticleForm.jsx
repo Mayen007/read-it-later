@@ -141,7 +141,7 @@ const AddArticleForm = ({ onAddArticle }) => {
             type="submit"
             disabled={isLoading || !url.trim()}
             aria-label="Add article"
-            className="flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-blue-500 text-white rounded-lg text-sm sm:text-base font-medium cursor-pointer transition-[background-color,transform,opacity] hover:bg-blue-600 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap lg:shrink-0"
+            className="flex min-h-11 items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-blue-500 text-white rounded-lg text-sm sm:text-base font-medium cursor-pointer transition-[background-color,transform,opacity] hover:bg-blue-600 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap lg:shrink-0"
           >
             <Plus size={16} className="shrink-0" />
             <span className="hidden sm:inline">

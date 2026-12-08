@@ -138,16 +138,22 @@ const ArticlesList = ({
 
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm text-gray-600">
-          Showing {filteredArticles.length} of {articles.length} articles
+          <span className="sm:hidden">{filteredArticles.length} articles</span>
+          <span className="hidden sm:inline">
+            Showing {filteredArticles.length} of {articles.length} articles
+          </span>
         </p>
         <button
           onClick={handleExportMarkdown}
           disabled={isExporting || articles.length === 0}
-          className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg border border-gray-200 text-gray-700 hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          aria-label={isExporting ? "Exporting Markdown" : "Export Markdown"}
+          className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600 disabled:cursor-not-allowed disabled:opacity-50"
           title="Export the full article library to Markdown"
         >
-          <Download size={16} />
-          {isExporting ? "Exporting..." : "Export Markdown"}
+          <Download size={16} aria-hidden="true" />
+          <span className="sr-only sm:not-sr-only">
+            {isExporting ? "Exporting..." : "Export Markdown"}
+          </span>
         </button>
       </div>
 
