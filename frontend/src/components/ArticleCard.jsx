@@ -240,17 +240,17 @@ const ArticleCard = ({
               href={article.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-900 hover:text-blue-600 transition-colors inline-flex items-center gap-1 sm:gap-2 group"
+              className="text-gray-900 hover:text-blue-600 transition-colors flex w-full min-w-0 items-center gap-1 sm:gap-2 group text-wrap"
               aria-label={`Read article: ${
                 article.title || "Untitled Article"
               }`}
             >
-              <span className="line-clamp-2">
+              <span className="line-clamp-2 min-w-0 wrap-break-word text-wrap">
                 {article.title || "Untitled Article"}
               </span>
               <ExternalLink
                 size={14}
-                className="opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
+                className="opacity-0 group-hover:opacity-100 transition-opacity shrink-0 text-wrap"
               />
             </a>
           </h3>

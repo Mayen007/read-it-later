@@ -11,7 +11,7 @@ import axios from 'axios';
 // API configuration
 const isDevelopment = import.meta.env.DEV;
 // Default API base: use VITE_API_URL if provided, otherwise default to local backend.
-const apiBaseURL = import.meta.env.VITE_API_URL || (isDevelopment ? 'http://localhost:5000/api' : 'https://readit-backend-r69u.onrender.com/api');
+const apiBaseURL = import.meta.env.VITE_API_URL || (isDevelopment ? '/api' : 'https://readit-backend-r69u.onrender.com/api');
 
 // Create axios instance
 const api = axios.create({

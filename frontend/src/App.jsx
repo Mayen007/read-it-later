@@ -65,7 +65,7 @@ function AppContent() {
   }, [searchTerm]);
 
   const loadArticles = useCallback(
-    async (page = pagination.currentPage, options = {}, search) => {
+    async (page = 1, options = {}, search) => {
       const { silent = false } = options;
       try {
         if (silent) {
@@ -117,7 +117,7 @@ function AppContent() {
         setIsSearching(false);
       }
     },
-    [pagination.currentPage, pagination.limit],
+    [pagination.limit],
   );
 
   const hasLoadedInitialArticles = useRef(false);
@@ -314,7 +314,7 @@ function AppContent() {
       await articlesAPI.deleteCategory(id);
       setCategories((prev) => prev.filter((cat) => cat && cat._id !== id));
       // Reload articles to update category references
-      await loadArticles(undefined, {}, debouncedSearchTerm);
+      await loadArticles(pagination.currentPage, {}, debouncedSearchTerm);
     } catch (error) {
       if (import.meta.env.DEV) {
         console.error("Error deleting category:", error);
@@ -324,15 +324,7 @@ function AppContent() {
   };
 
   const handlePageChange = (newPage) => {
-    setPagination((prev) => ({ ...prev, currentPage: newPage }));
     loadArticles(newPage, {}, debouncedSearchTerm);
-    // Scroll to top of page
-    window.scrollTo({
-      top: 0,
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
-    });
   };
 
   // Show spinner while checking auth
@@ -383,7 +375,7 @@ function AppContent() {
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-blue-600 text-white shadow-sm sm:h-10 sm:w-10">
                 <BookOpen size={19} aria-hidden="true" />
               </span>
-              <h1 className="truncate text-base font-bold tracking-tight text-gray-900 sm:text-xl">
+              <h1 className="truncate font-bold tracking-tight text-4xl text-gray-900 sm:text-xl">
                 Readstack
               </h1>
             </div>
@@ -493,7 +485,11 @@ function AppContent() {
                     <p className="text-sm sm:text-base">{error}</p>
                     <button
                       onClick={() =>
-                        loadArticles(undefined, {}, debouncedSearchTerm)
+                        loadArticles(
+                          pagination.currentPage,
+                          {},
+                          debouncedSearchTerm,
+                        )
                       }
                       className="px-4 py-2 bg-red-500 text-white rounded text-sm cursor-pointer hover:bg-red-600 transition-colors whitespace-nowrap shrink-0"
                     >
